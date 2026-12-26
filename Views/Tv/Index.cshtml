@@ -1,0 +1,51 @@
+@model IEnumerable<TvSummary>
+
+@{
+    ViewData["Title"] = "Séries TV";
+    var query = Context.Request.Query["q"].ToString();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-1">Séries TV</h1>
+        <p class="text-secondary mb-0">As séries mais populares ou resultados da tua pesquisa.</p>
+    </div>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input name="q" value="@query" class="form-control" placeholder="Pesquisar séries..." aria-label="Pesquisar séries" />
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Não foram encontradas séries.</div>
+}
+else
+{
+    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-4">
+        @foreach (var tv in Model)
+        {
+            <div class="col">
+                <a asp-action="Details" asp-route-id="@tv.Id" class="text-decoration-none">
+                    <div class="card h-100">
+                        @if (!string.IsNullOrWhiteSpace(tv.Poster_Path))
+                        {
+                            <img src="@(TmdbService.ImageBaseUrl + tv.Poster_Path)" alt="@tv.Name" class="card-img-top poster-img" loading="lazy" />
+                        }
+                        else
+                        {
+                            <img src="/images/no-poster.svg" alt="@tv.Name" class="card-img-top poster-img" />
+                        }
+                        <div class="card-body">
+                            <h2 class="h6 card-title mb-2">@tv.Name</h2>
+                            <div class="small text-secondary">
+                                <span>@tv.First_Air_Date</span>
+                                <span class="float-end"><i class="bi bi-star-fill text-warning"></i> @tv.Vote_Average.ToString("0.0")</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}

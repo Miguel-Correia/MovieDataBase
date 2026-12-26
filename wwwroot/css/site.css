@@ -48,14 +48,6 @@ footer {
 a { color: var(--accent-red); text-decoration: none; }
 a:hover { color: #f6121d; text-decoration: underline; }
 
-/* People links */
-.people-link {
-    color: #0071eb !important;
-    font-weight: 600;
-    text-decoration: none;
-}
-.people-link:hover { color: #0071eb !important; text-decoration: underline; }
-
 /* Card basics */
 .card {
     background-color: #1a1a1a;

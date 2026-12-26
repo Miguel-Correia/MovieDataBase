@@ -1,0 +1,33 @@
+@model TvDetails
+
+@{
+    ViewData["Title"] = Model.Name ?? "Detalhes da série";
+}
+
+<a asp-action="Index" class="btn btn-outline-light mb-4"><i class="bi bi-arrow-left"></i> Voltar às séries</a>
+
+<div class="row g-4">
+    <div class="col-12 col-md-4 col-lg-3">
+        @if (!string.IsNullOrWhiteSpace(Model.Poster_Path))
+        {
+            <img src="@(TmdbService.ImageBaseUrl + Model.Poster_Path)" alt="@Model.Name" class="img-fluid rounded shadow" />
+        }
+        else
+        {
+            <img src="/images/no-poster.svg" alt="@Model.Name" class="img-fluid rounded shadow" />
+        }
+    </div>
+    <div class="col-12 col-md-8 col-lg-9">
+        <h1>@Model.Name</h1>
+        <div class="mb-3 text-secondary">
+            <span>@Model.First_Air_Date</span>
+            <span class="mx-2">|</span>
+            <span><i class="bi bi-star-fill text-warning"></i> @Model.Vote_Average.ToString("0.0")</span>
+            <span class="mx-2">|</span>
+            <span>@Model.Number_Of_Seasons temporadas / @Model.Number_Of_Episodes episódios</span>
+        </div>
+        <p class="lead">@(string.IsNullOrWhiteSpace(Model.Overview) ? "Sem descrição disponível." : Model.Overview)</p>
+        <h2 class="h5 mt-4">Géneros</h2>
+        <p>@(Model.Genres.Count > 0 ? string.Join(", ", Model.Genres.Select(g => g.Name)) : "Não disponíveis")</p>
+    </div>
+</div>
